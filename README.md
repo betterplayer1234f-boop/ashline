@@ -22,12 +22,6 @@ The launcher installs the game to `~/Games/ASHLINE`, adds ASHLINE to your progra
 
 `ASHLINE_DIR=/other/folder python3 ashline.py` installs somewhere else.
 
-**While this page is private:** accept the invitation, install the GitHub program `gh` and run `gh auth login` once. Then fetch the launcher with
-
-```bash
-gh api repos/betterplayer1234f-boop/ashline/contents/ashline.py -H "Accept: application/vnd.github.raw" > ashline.py
-```
-
 ## Play together
 
 Everyone needs the same version. One player opens a game and sees the address on the Deploy page; the others choose Join and type it in. In the same network, games appear by themselves. Over the internet, the easiest way is [Tailscale](https://tailscale.com) on both computers: use the host's Tailscale address. Without it, the host has to forward UDP port 7777 in the router.
