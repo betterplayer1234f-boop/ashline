@@ -4,7 +4,7 @@
   python3 ashline.py --update   only update        --repair  check every file and fetch what is damaged
   python3 ashline.py --play     start without looking for updates
 Needs nothing but Python 3. The game lies in ~/Games/ASHLINE (or $ASHLINE_DIR)."""
-import hashlib, json, os, queue, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
+import hashlib, json, lzma, os, queue, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
 
 REPO = 'betterplayer1234f-boop/ashline'
 HOME = os.path.abspath(os.path.expanduser(os.environ.get('ASHLINE_DIR', '~/Games/ASHLINE')))
@@ -135,7 +135,7 @@ def update(src, win, repair=False):
     for f in have['files']:
         at, path = 0, inside(f['path'])
         if f.get('link') is None and os.path.isfile(path):
-            for h, n, _, _ in f['blocks']:
+            for h, n, *_ in f['blocks']:
                 here.setdefault(h, (path, at, n)); at += n
     todo = [f for f in new['files'] if f.get('link') is None and (repair or [b[0] for b in was.get(f['path'], {'blocks': [[0]]})['blocks']] != [b[0] for b in f['blocks']] or not os.path.isfile(inside(f['path'])))]
     big = sum(f['size'] for f in todo)
@@ -151,7 +151,7 @@ def update(src, win, repair=False):
         resume = os.path.exists(part) and os.path.getsize(part) == f['size']
         out = os.open(part, os.O_RDWR | os.O_CREAT, 0o644); os.ftruncate(out, f['size'])
         f['_out'], at, need = out, 0, []
-        for h, n, p, o in f['blocks']:
+        for h, n, p, o, *z in f['blocks']:           # z: length in the pack when it is compressed there
             done = False
             if resume:                                  # a download that was broken off
                 done = good(os.pread(out, n, at), h)
@@ -163,7 +163,7 @@ def update(src, win, repair=False):
             if done:
                 count['have'] += n
             else:
-                need.append((p, o, n, h, at)); load[0] += n
+                need.append((p, o, z[0] if z else n, h, at, bool(z))); load[0] += need[-1][2]
             at += n
             win.say(count['have'] / max(1, big), 'Checking what is already here')
         # neighbours in one request, at most 8 MB each
@@ -188,7 +188,7 @@ def update(src, win, repair=False):
                     with src.open(tag, name, run[0][1], run[-1][1] + run[-1][2] - 1, fresh=attempt > 0) as r:
                         if r.status != 206:
                             raise OSError('no partial download')
-                        for _, _, n, h, at in run:
+                        for _, _, n, h, at, packed in run:
                             data = b''
                             while len(data) < n:
                                 piece = r.read(min(262144, n - len(data)))
@@ -197,6 +197,8 @@ def update(src, win, repair=False):
                                 data += piece; got += len(piece)
                                 with lock:
                                     count['net'] += len(piece)
+                            if packed:
+                                data = lzma.decompress(data)
                             if not good(data, h):
                                 raise OSError('a part arrived damaged')
                             os.pwrite(out, data, at)
@@ -215,7 +217,7 @@ def update(src, win, repair=False):
         t.start()
     while any(t.is_alive() for t in crew):
         net = count['net']; pace = net / max(1, time.time() - begin); left = (load[0] - net) / max(1, pace)
-        win.say(net / max(1, load[0]), '%s %s:  %.0f of %.0f MB,  %.1f MB/s,  %s left' % ('Updating to' if have['version'] else 'Installing', new['version'], net / 1e6, load[0] / 1e6, pace / 1e6, '%d min' % (left // 60 + 1) if left > 60 else '%d s' % left))
+        win.say(net / max(1, load[0]), '%s %s:  %.0f of %.0f MB,  %.1f MB/s,  %s left' % ('Updating to' if have['version'] else 'Installing', new['version'], net / 1e6, load[0] / 1e6, pace / 1e6, 'some time' if pace < 1000 else '%d min' % (left // 60 + 1) if left > 60 else '%d s' % left))
         time.sleep(0.2)
     if fault:
         raise Stop(fault[0])
