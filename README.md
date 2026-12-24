@@ -24,6 +24,14 @@ The launcher installs the game to `~/Games/ASHLINE`, adds ASHLINE to your progra
 
 ## Play together
 
-Everyone needs the same version. One player opens a game and sees the address on the Deploy page; the others choose Join and type it in. In the same network, games appear by themselves. Over the internet, the easiest way is [Tailscale](https://tailscale.com) on both computers: use the host's Tailscale address. Without it, the host has to forward UDP port 7777 in the router.
+Everyone needs the same version.
+
+1. One player chooses **Play together**, then **Open a lobby**. The lobby shows the address to share.
+2. The others choose **Play together** and join: in the same network the lobby appears by itself, otherwise they type in the address.
+3. The host chooses the round and presses **Start**. Everybody lands in the city at the same moment, and after the round you meet in the lobby again.
+
+Over the internet, the easiest way is [Tailscale](https://tailscale.com) on all computers: use the host's Tailscale address, it begins with 100. Without it, the host has to forward UDP port 7777 in the router.
+
+**Friends:** under **Play together**, **Add a friend**, copy your code, send it to your friend and paste theirs. After that you see when they are in the game, and join or invite them with one press. There is no account and no server: your computers ask each other directly (UDP port 7790). The code holds your name and the addresses of your computer, so give it only to people you know.
 
 Credits and licences lie in the game folder under `Credits` and `NOTICES.txt`.
