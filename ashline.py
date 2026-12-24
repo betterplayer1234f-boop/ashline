@@ -217,7 +217,7 @@ def update(src, win, repair=False):
         t.start()
     while any(t.is_alive() for t in crew):
         net = count['net']; pace = net / max(1, time.time() - begin); left = (load[0] - net) / max(1, pace)
-        win.say(net / max(1, load[0]), '%s %s:  %.0f of %.0f MB,  %.1f MB/s,  %s left' % ('Updating to' if have['version'] else 'Installing', new['version'], net / 1e6, load[0] / 1e6, pace / 1e6, 'some time' if pace < 1000 else '%d min' % (left // 60 + 1) if left > 60 else '%d s' % left))
+        win.say(net / max(1, load[0]), '%s %s:  %.0f of %.0f MB,  %.1f MB/s,  %s left' % ('Updating to' if have['version'] else 'Installing', new.get('name', new['version']), net / 1e6, load[0] / 1e6, pace / 1e6, 'some time' if pace < 1000 else '%d min' % (left // 60 + 1) if left > 60 else '%d s' % left))
         time.sleep(0.2)
     if fault:
         raise Stop(fault[0])
@@ -240,7 +240,7 @@ def update(src, win, repair=False):
     with open(STATE + '.new', 'w') as s:
         json.dump(new, s)
     os.replace(STATE + '.new', STATE)
-    print('\nVersion %s is ready. Downloaded %.1f MB, %.1f MB were already here, %d s.' % (new['version'], load[0] / 1e6, count['have'] / 1e6, time.time() - started))
+    print('\nVersion %s is ready. Downloaded %.1f MB, %.1f MB were already here, %d s.' % (new.get('name', new['version']), load[0] / 1e6, count['have'] / 1e6, time.time() - started))
     return new['version']
 
 

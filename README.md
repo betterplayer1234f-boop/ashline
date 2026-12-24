@@ -2,6 +2,8 @@
 
 A co-op war shooter for Linux, for 1 to 4 players. This page holds the launcher and the game files.
 
+**This is a beta.** The game can be played from start to end, but it is not finished: expect rough edges and frequent updates. The finished game will be version 1.0.
+
 ## Play
 
 You need 64-bit Linux, Python 3, a Vulkan graphics card with a current driver, and about 8 GB of free space while installing.
@@ -31,6 +33,8 @@ Everyone needs the same version.
 3. The host chooses the round and presses **Start**. Everybody lands in the city at the same moment, and after the round you meet in the lobby again.
 
 Over the internet, the easiest way is [Tailscale](https://tailscale.com) on all computers: use the host's Tailscale address, it begins with 100. Without it, the host has to forward UDP port 7777 in the router.
+
+**Chat and voice:** press **Enter** to write to the others, in the lobby and in the city. Voice chat is off until you turn it on, in the lobby or under **Settings, Voice**; then hold **Y** to talk, or choose the open microphone. In the city enemies hear you too: a whisper carries about 5 metres, a shout up to 35. Pick a player's name in the lobby or in the pause menu to change how loud you hear them, or to mute them.
 
 **Friends:** under **Play together**, **Add a friend**, copy your code, send it to your friend and paste theirs. After that you see when they are in the game, and join or invite them with one press. There is no account and no server: your computers ask each other directly (UDP port 7790). The code holds your name and the addresses of your computer, so give it only to people you know.
 
