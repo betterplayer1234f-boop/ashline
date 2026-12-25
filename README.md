@@ -6,7 +6,7 @@ A co-op war shooter for Linux, for 1 to 4 players. This page holds the launcher 
 
 ## Play
 
-You need 64-bit Linux, Python 3, a Vulkan graphics card with a current driver, and about 8 GB of free space while installing.
+You need 64-bit Linux, Python 3, a Vulkan graphics card with a current driver, and about 9 GB of free space, for the first install and for a big update alike.
 
 ```bash
 curl -LO https://github.com/betterplayer1234f-boop/ashline/raw/main/ashline.py
@@ -24,13 +24,22 @@ The launcher installs the game to `~/Games/ASHLINE`, adds ASHLINE to your progra
 
 `ASHLINE_DIR=/other/folder python3 ashline.py` installs somewhere else.
 
+## Ways to play
+
+| Mode | What it is |
+|---|---|
+| Operation, Waves, Gunship, Airstrike | fight for the city of Karsk, 1 to 4 players |
+| Missions | raid a house, arrest whoever gives up, 1 to 4 players |
+| Backrooms | find the way out before the lamps are gone, 1 to 4 players |
+| Versus | two sides against each other |
+
 ## Play together
 
 Everyone needs the same version.
 
 1. One player chooses **Play together**, then **Open a lobby**. The lobby shows the address to share.
 2. The others choose **Play together** and join: in the same network the lobby appears by itself, otherwise they type in the address.
-3. The host chooses the round and presses **Start**. Everybody lands in the city at the same moment, and after the round you meet in the lobby again.
+3. The host chooses the round and presses **Start**. Everybody starts at the same moment, and after the round you meet in the lobby again.
 
 Over the internet, the easiest way is [Tailscale](https://tailscale.com) on all computers: use the host's Tailscale address, it begins with 100. Without it, the host has to forward UDP port 7777 in the router.
 
